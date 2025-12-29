@@ -22,7 +22,7 @@ internal class TaskModelRepository(DefaultDbContext context) : ITaskModelReposit
 
     public async Task UpdateAsync(TaskModel taskModel, CancellationToken cancellationToken = default)
     {
-        TaskModelDbModel dbModel = await context.TaskModels.FindAsync(taskModel.Id)
+        TaskModelDbModel dbModel = await context.TaskModels.FindAsync(taskModel.Id, cancellationToken)
             ?? throw new Exception("Модель не найдена в БД");
 
         dbModel.Name = taskModel.Name;

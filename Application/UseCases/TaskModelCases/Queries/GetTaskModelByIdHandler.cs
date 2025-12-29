@@ -2,7 +2,7 @@
 using Application.DTOs;
 using MediatR;
 
-namespace Application.UseCases.TaskModel.Queries;
+namespace Application.UseCases.TaskModelCases.Queries;
 
 internal class GetTaskModelByIdHandler(ITaskModelReadService taskModelReadService) : IRequestHandler<GetTaskModelByIdQuery, TaskModelDto>
 {

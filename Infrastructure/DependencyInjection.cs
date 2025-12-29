@@ -1,6 +1,8 @@
 ﻿using Application.Core;
-using Application.Core.Repositories;
+using Application.Core.Percistance.ReadServices;
+using Application.Core.Percistance.Repositories;
 using Infrastructure.Percistance;
+using Infrastructure.Percistance.ReadServices;
 using Infrastructure.Percistance.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -25,6 +27,8 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+        services.AddScoped<ITaskModelReadService, TaskModelReadService>();
 
         services.AddScoped<ITaskModelRepository, TaskModelRepository>();
 

@@ -1,4 +1,4 @@
-﻿namespace Application.Core.Repositories.Base;
+﻿namespace Application.Core.Percistance;
 
 public interface IGetById<TDto> where TDto : Dto
 {

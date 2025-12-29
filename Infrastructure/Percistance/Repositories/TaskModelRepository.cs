@@ -1,30 +1,33 @@
-﻿using Application.Core.Repositories;
-using Application.DTOs;
-using Infrastructure.Percistance.Core;
+﻿using Application.Core.Percistance.Repositories;
+using DomainModel;
 using Infrastructure.Percistance.DbModels;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Infrastructure.Percistance.Repositories;
 
-internal class TaskModelRepository(IServiceProvider serviceProvider) : ITaskModelRepository
+internal class TaskModelRepository(DefaultDbContext context) : ITaskModelRepository
 {
-    public async Task<TaskModelDto> GetById(Guid id, CancellationToken cancellationToken = default)
+    public async Task AddAsync(TaskModel taskModel, CancellationToken cancellationToken = default)
     {
-        using var defaultDbContext = serviceProvider.GetRequiredService<DefaultDbContext>();
-
-        TaskModelDbModel taskDbModel = await defaultDbContext.TaskModels.AsNoTracking().FirstOrDefaultAsync(t => t.Id == id)
-            ?? throw new Exception("Информация о сущности не найдена");
-
-        var taskModelDto = new TaskModelDto()
+        var taskModelDbModel = new TaskModelDbModel
         {
-            Id = id,
-            Name = taskDbModel.Name,
-            Description = taskDbModel.Description,
-            IsCompleted = taskDbModel.IsCompleted,
-            IsFrozen = taskDbModel.IsFrozen
+            Id = taskModel.Id,
+            Name = taskModel.Name,
+            Description = taskModel.Description,
+            IsCompleted = taskModel.IsCompleted,
+            IsFrozen = taskModel.IsFrozen,
         };
 
-        return taskModelDto;
+        await context.TaskModels.AddAsync(taskModelDbModel, cancellationToken);
+    }
+
+    public async Task UpdateAsync(TaskModel taskModel, CancellationToken cancellationToken = default)
+    {
+        TaskModelDbModel dbModel = await context.TaskModels.FindAsync(taskModel.Id)
+            ?? throw new Exception("Модель не найдена в БД");
+
+        dbModel.Name = taskModel.Name;
+        dbModel.Description = taskModel.Description;
+        dbModel.IsFrozen = taskModel.IsFrozen;
+        dbModel.IsCompleted = taskModel.IsCompleted;
     }
 }

@@ -1,8 +1,9 @@
-﻿using DomainModel.Exceptions;
+﻿using DomainModel.Core;
+using DomainModel.Exceptions;
 
 namespace DomainModel;
 
-public class TaskModel
+public class TaskModel : Domain
 {
     private TaskModel(string name, string? description)
     {

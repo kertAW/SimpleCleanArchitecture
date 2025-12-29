@@ -6,6 +6,6 @@ internal sealed class UnitOfWork(DefaultDbContext context) : IUnitOfWork
 {
     public Task SaveChanesAsync(CancellationToken cancellationToken = default)
     {
-        return context.SaveChangesAsync();
+        return context.SaveChangesAsync(cancellationToken);
     }
 }
